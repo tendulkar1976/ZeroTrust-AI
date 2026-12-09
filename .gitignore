@@ -1,0 +1,21 @@
+# Local virtual environment & Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Runtime session storage, uploaded documents & logs
+.zeroai_sessions/
+sessions/
+uploads/
+*.log
+
+# Local environment files & credentials (never commit secrets)
+.env
+.env.*
+.aws/
+.streamlit/secrets.toml
+*.pem
+*.key
+*credentials*

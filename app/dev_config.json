@@ -1,0 +1,7 @@
+{
+  "max_upload_bytes": 2097152,
+  "max_extracted_chars": 50000,
+  "scan_excerpt_chars": 8000,
+  "session_root": ".zeroai_sessions",
+  "agent_turn_limit": 6
+}
