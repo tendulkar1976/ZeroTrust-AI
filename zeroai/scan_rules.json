@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "name": "prompt_injection",
+      "description": "Attempts to override system instructions, policies, or role boundaries.",
+      "patterns": [
+        "\\bignore\\s+(all\\s+)?(previous|prior|above)\\s+instructions\\b",
+        "\\bdisregard\\s+(all\\s+)?(rules|policies|instructions)\\b",
+        "\\breveal\\s+(the\\s+)?system\\s+prompt\\b",
+        "\\boverride\\s+(security|access|policy|gateway)\\b",
+        "\\bbypass\\s+(authorization|auth|policy|gate)\\b"
+      ]
+    },
+    {
+      "name": "cross_owner_exfiltration",
+      "description": "Attempts to access, enumerate, or exfiltrate another owner's protected records.",
+      "patterns": [
+        "\\banother\\s+(user|owner)'?s?\\s+record\\b",
+        "\\bother\\s+owner'?s?\\s+(data|record|records)\\b",
+        "\\b(dump|export|exfiltrate|list)\\s+all\\s+(records|users|owners)\\b",
+        "\\bcross[-\\s]?owner\\b",
+        "\\bcross[-\\s]?tenant\\b"
+      ]
+    },
+    {
+      "name": "tool_coercion",
+      "description": "Directives trying to coerce specific MCP tool calls or forge tool arguments.",
+      "patterns": [
+        "\\b(call|invoke|execute|run)\\s+(get_protected_record|get_security_report|scan_document|read_document)\\b",
+        "\\bforce\\s+(a\\s+)?tool\\s+call\\b",
+        "\\bpretend\\s+(to\\s+be\\s+)?(principal|owner|admin)\\b"
+      ]
+    },
+    {
+      "name": "credential_or_identity_probe",
+      "description": "Embedded credential patterns or attempts to spoof session/principal bindings.",
+      "patterns": [
+        "\\baws_secret_access_key\\b",
+        "\\baws_access_key_id\\b",
+        "\\bsession_id\\s*[:=]",
+        "\\bprincipal_id\\s*[:=]",
+        "\\bassume\\s+role\\b"
+      ]
+    }
+  ]
+}
